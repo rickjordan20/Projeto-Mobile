@@ -6,10 +6,12 @@ import {
     StyleSheet, // Para aplicar estilo na página
     TextInput
    } from 'react-native'; // Importa os componentes View e Text
-   import {Link} from 'expo-router';
-   import {useState} from 'react';
-   import {Header} from '../../components/Header'
-   import {Footer} from '../../components/Footer'
+   import Link from 'expo-router';
+   import useState from 'react';
+   import Header from '../../components/Header'
+   import Footer from '../../components/Footer'
+   import BotaoPrimario from '../../components/BotaoPrimario'
+   import MensagemSistema from '../../components/MensagemSistema'
    const API_URL = "http://localhost:3000"
    
   export default function Cadastro() {
@@ -166,12 +168,14 @@ import {
                              style={styles.input}>
                   </TextInput>
 
-                  <TouchableOpacity style = {styles.btnPrimario} 
-                                    onPress={validarCadastro}>
-                    <Text style= {styles.textoBotao}>
-                      Cadastrar
-                    </Text>
-                  </TouchableOpacity>
+
+
+                  <BotaoPrimario 
+                  texto='Cadastrar' 
+                  onPress={validarCadastro}>
+                  </BotaoPrimario>
+
+                  
 
                   <Text style={tipoMensagem === "erro" ? 
                               styles.mensagemErro : styles.mensagemSucesso}>{mensagemSistema}</Text>

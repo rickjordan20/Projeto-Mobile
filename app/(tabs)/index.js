@@ -6,8 +6,8 @@ import {
   StyleSheet // Para aplicar estilo na página
  } from 'react-native'; // Importa os componentes View e Text
  import {Link} from 'expo-router';
- import {Header} from '../../components/Header'
- import {Footer} from '../../components/Footer'
+ import Header from '../../components/Header'
+ import Footer from '../../components/Footer'
  
 export default function Index() {
  return (
