@@ -25,7 +25,7 @@ export default function DetalhesCursos() {
   } = useLocalSearchParams();
 
   return (
-    <ScrollView>
+    <ScrollView contentContainerStyle={styles.body}>
       { /*=========== TOPO (HEADER) =============*/}
       { /*=========== Área de cabeçalho com logo e menu =============*/}
       <View style={styles.topo}>
@@ -134,6 +134,11 @@ export default function DetalhesCursos() {
 
 const styles = StyleSheet.create(
   {
+    body:{
+      flexGrow: 1,
+      justifyContent:'space-between'
+    },
+
     topo: {
       backgroundColor: '#1a4db3',
       padding: 20,

@@ -11,6 +11,8 @@ import {
    import {useState} from 'react';
    import {Link} from 'expo-router';
    import cursosJson from '../../assets/data/cursos.json';
+   import Header from '../../components/Header';
+   import Footer from '../../components/Footer'
    
   export default function Cursos() {
     // Cria um objeto JS como se fosse um dicionário para armazenar as imagens
@@ -42,7 +44,7 @@ import {
     )
 
    return (
-      <ScrollView>
+      <ScrollView contentContainerStyle={styles.body}>
           { /*=========== TOPO (HEADER) =============*/}
           { /*=========== Área de cabeçalho com logo e menu =============*/}
           <View style={styles.topo}>
@@ -157,6 +159,11 @@ import {
   
   const styles = StyleSheet.create(
     {
+      body:{
+        flexGrow: 1,
+        justifyContent:'space-between'
+      },
+
       topo: {
         backgroundColor: '#1a4db3',
         padding:20,

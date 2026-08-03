@@ -8,8 +8,10 @@ import {
    } from 'react-native'; // Importa os componentes View e Text
    import {Link, router} from 'expo-router';
    import {useState} from 'react';
+  import  Header  from '../../components/Header'
+ import Footer from '../../components/Footer'
 
-  const API_URL = "http://localhost:3000"
+  const API_URL = "http://localhost:3000";
 
   export default function Login() {
    const[email,setEmail] = useState('');
@@ -53,11 +55,11 @@ import {
         }) // Converte os dados de JavaScript para texto JSON antes de enviar
       });
       // Converte a resposta recebida da API de JSON para objeto JavaScript
-      const dados = await resposta.json() 
+      const dados = await resposta.json()
 
       // Verifica se a resposta HTTP foi de sucesso
       if(resposta.ok){
-        // Mostra a mensagem de sucesso vinda da API, 
+        // Mostra a mensagem de sucesso vinda da API,
           //ou um texto padrão se ela não enviar nada
         setMensagemSistema(dados.mensagem || "Login realizado com sucesso")
         // Define o "estilo" da mensagem como sucesso
@@ -71,7 +73,7 @@ import {
           // ou um texto padrão se ela não enviar nada
         setMensagemSistema(dados.erro || "Erro ao fazer login")
         // Define o "estilo" da mensagem como erro
-        setTipoMensagem("erro") 
+        setTipoMensagem("erro")
       }
     }catch(erro){
       //  Executado quando acontece falha na conexão,
@@ -83,30 +85,10 @@ import {
   };
 
    return (
-      <ScrollView>
+      <ScrollView contentContainerStyle={styles.body}>
           { /*=========== TOPO (HEADER) =============*/}
           { /*=========== Área de cabeçalho com logo e menu =============*/}
-          <View style={styles.topo}>
-  
-          { /* Logo do sistema */}
-          <Link href='/'>
-            <Text style={styles.logoP1}>Tech</Text>
-            <Text style={styles.logoP2}>Educa</Text>
-          </Link>
-  
-            { /* Menu de Navegação */}
-            <View style={styles.menu}>
-              <Link href='/'>
-                <Text style={styles.menuItem}> Início </Text>
-              </Link>
-              <Link href='/sobre'>
-                <Text style={styles.menuItem}> Sobre </Text>
-              </Link>
-              <Link href='/contato'>
-                <Text style={styles.menuItem}> Contato </Text>
-              </Link>
-            </View>
-          </View>
+          <Header ativo="login"></Header>
 
           { /*=========== CONTEÚDO DA PÁGINA =============*/}
             <View style={styles.container}>
@@ -133,18 +115,18 @@ import {
                                     value={senha}
                                     onChangeText={setSenha}
                                     style={styles.input} ></TextInput>
-                        
+                       
                         <TouchableOpacity style={styles.btnPrimario} onPress={validarLogin}>
                             <Text style={styles.textoBotao}>Login</Text>
                         </TouchableOpacity>
 
-                        <Text style={tipoMensagem === "erro" ? 
+                        <Text style={tipoMensagem === "erro" ?
                                     styles.mensagemErro : styles.mensagemSucesso}>{mensagemSistema}</Text>
 
                         <Text style={styles.linkAuth}>
                             Ainda não possui uma conta?
                         </Text>
-                      
+                     
                         <Link style={styles.linkAuthDestaque} href='/cadastro'>
                             <Text>
                                 Fazer Cadastro
@@ -158,60 +140,57 @@ import {
                 </View>
 
             </View>
-          
+         
 
           { /*=========== RODAPÉ =============*/}
           { /* Parte final da página */}
-          <View style={styles.rodape}>
-            { /* Texto de direitos de autorais */}
-            <Text style={styles.textoRodape}> 2026 TechEduca. Todos os direitos reservados.</Text>
-  
-            { /* Links de Contato */}
-            <Link href='/contato'>
-              <Text style={styles.linkRodape}>Entre em contato</Text>'
-            </Link>
-          </View>
-  
+          <Footer></Footer>
+ 
       </ScrollView>
    );
   }
-  
+ 
   const styles = StyleSheet.create(
     {
+      body:{
+      flexGrow: 1,
+      justifyContent:'space-between'
+    },
+
       topo: {
         backgroundColor: '#1a4db3',
         padding:20,
         alignItems: 'center',
         gap: 10,
       },
-  
+ 
       logoP1: {
         color:'#ffffff',
         fontSize:24,
         fontWeight: 'bold',
       },
-  
+ 
       logoP2: {
         color:'#ff6a00',
         fontSize:24,
         fontWeight: 'bold',
       },
-  
+ 
       menu: {
         marginTop: 10,
         alignItems: 'center',
         gap: 10,
       },
-  
+ 
       menuItem: {
         color: '#ffffff',
         fontWeight: 'bold',
       },
-  
+ 
       ativo: {
         color: '#ff6a00',
       },
-  
+ 
       container: {
         padding: 20,
       },
@@ -316,19 +295,19 @@ import {
         alignItems: 'center',
         gap: 8,
       },
-  
+ 
       textoRodape: {
         color : '#ffffff',
-        textAlign: 'center', 
+        textAlign: 'center',
         marginBottom: 8,
       },
-  
+ 
       linkRodape: {
         color: '#ff6a00',
         fontWeight: 'bold',
         textDecorationLine: 'none'
       },
-  
+ 
       tituloDestaque : {
         color: '#1a4db3',
         fontSize: 24,
@@ -336,6 +315,6 @@ import {
         textAlign: 'center',
         marginBottom: 20
       }
-  
+ 
     }
   )

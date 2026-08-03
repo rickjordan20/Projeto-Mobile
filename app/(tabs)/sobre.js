@@ -6,10 +6,12 @@ import {
     StyleSheet // Para aplicar estilo na página
    } from 'react-native'; // Importa os componentes View e Text
    import {Link} from 'expo-router';
+   import Header from '../../components/Header';
+   import Footer from '../../components/Footer'
    
   export default function Sobre() {
    return (
-      <ScrollView>
+      <ScrollView contentContainerStyle={styles.body}>
           { /*=========== TOPO (HEADER) =============*/}
           { /*=========== Área de cabeçalho com logo e menu =============*/}
           <View style={styles.topo}>
@@ -43,12 +45,17 @@ import {
               <Text style={styles.subtitulo}>Nossa missão</Text>
               <Text style={styles.texto}>Transformar vidas por meio da educação tecnológica</Text>
 
-              <Text style={styles.subtitulo}>Nossos Valores</Text>
+              <Text style={styles.subtitulo}>Nossos Produtos</Text>
               <View style={styles.lista}>
-                  <Text style={styles.itemLista}>• Compromisso</Text>
-                  <Text style={styles.itemLista}>• Inovação</Text>
-                  <Text style={styles.itemLista}>• Transparência</Text>
-
+                <View style={styles.card}>
+                  <Text style={styles.itemLista}>Compromisso</Text>
+                </View>
+                <View style={styles.card}>
+                  <Text style={styles.itemLista}>Inovação</Text>
+                </View>
+                <View style={styles.card}>
+                  <Text style={styles.itemLista}>Transparencia</Text>
+                </View>
               </View>
           </View>
 
@@ -70,6 +77,11 @@ import {
   
   const styles = StyleSheet.create(
     {
+      body:{
+        flexGrow: 1,
+        justifyContent:'space-between',
+      },
+
       topo: {
         backgroundColor: '#1a4db3',
         padding:20,
@@ -132,17 +144,26 @@ import {
 
       lista: {
         marginTop: 10,
+        gap: 12,
+        width: '100%',
         alignItems: 'center'
       },
 
-      itemLista: {
-        fontSize: 16,
-        marginBottom: 6,
+      card: {
+        backgroundColor: '#1a4db3',
+        borderRadius: 14,
+        paddingVertical: 16,
+        paddingHorizontal: 20,
+        width: '100%',
       },
 
+      itemLista: {
+        color: '#ffffff',
+        fontSize: 16,
+        fontWeight: 'bold',
+        textAlign: 'center',
+      },
 
-     
-  
       rodape: {
         backgroundColor: '#1a4db3',
         padding: 20,
