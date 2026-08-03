@@ -45,7 +45,7 @@ import {
               <Text style={styles.subtitulo}>Nossa missão</Text>
               <Text style={styles.texto}>Transformar vidas por meio da educação tecnológica</Text>
 
-              <Text style={styles.subtitulo}>Nossos Produtos</Text>
+              <Text style={styles.subtitulo}>Nossos Valores</Text>
               <View style={styles.lista}>
                 <View style={styles.card}>
                   <Text style={styles.itemLista}>Compromisso</Text>
